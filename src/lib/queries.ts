@@ -36,7 +36,7 @@ export function toListItem(row: any): ProductListItem {
 
 export interface SearchParams {
   q?: string;
-  categoryId?: number;
+  categoryIds?: number[];
   makeId?: number;
   modelId?: number;
   generationId?: number;
@@ -69,13 +69,16 @@ export async function searchProducts(p: SearchParams): Promise<ProductListItem[]
       `search_text.fts.${tsQuery(term)},title.ilike.%${escapeLike(term)}%,part_number.ilike.%${escapeLike(term)}%`,
     );
   }
-  if (p.categoryId) {
-    // Include subcategories: match the category itself or children.
+  if (p.categoryIds?.length) {
+    // Include subcategories: match the categories themselves or children.
     const { data: children } = await supabase
       .from("categories")
       .select("id")
-      .eq("parent_id", p.categoryId);
-    const ids = [p.categoryId, ...(children ?? []).map((c: any) => c.id)];
+      .in("parent_id", p.categoryIds);
+    const ids = [
+      ...p.categoryIds,
+      ...(children ?? []).map((c: any) => c.id),
+    ];
     query = query.in("category_id", ids);
   }
   if (p.partNumber && p.partNumber.trim()) {

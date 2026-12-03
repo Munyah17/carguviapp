@@ -27,7 +27,14 @@ export default async function SearchPage({
 }: PageProps<"/search">) {
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q : "";
-  const categoryId = num(sp.category_id);
+  // category_id accepts a comma-separated list so merged homepage
+  // sections can deep-link to a multi-category search.
+  const categoryIdParam = str(sp.category_id);
+  const categoryIds = (categoryIdParam ?? "")
+    .split(",")
+    .map(num)
+    .filter((n): n is number => n != null);
+  const categoryId = categoryIds.length === 1 ? categoryIds[0] : undefined;
   const makeId = num(sp.make_id);
   const modelId = num(sp.model_id);
   const generationId = num(sp.generation_id);
@@ -57,7 +64,7 @@ export default async function SearchPage({
       await Promise.all([
         searchProducts({
           q,
-          categoryId,
+          categoryIds,
           makeId,
           modelId,
           generationId,
@@ -124,7 +131,7 @@ export default async function SearchPage({
     await supabase.from("search_events").insert({
       user_id: user?.id ?? null,
       query: q.trim(),
-      filters: { categoryId, makeId, modelId, generationId, engineId },
+      filters: { categoryIds, makeId, modelId, generationId, engineId },
       results_count: results.length,
     });
 
@@ -139,7 +146,7 @@ export default async function SearchPage({
       if (interpretation?.keywords?.length) {
         const alt = await searchProducts({
           q: interpretation.keywords.join(" "),
-          categoryId,
+          categoryIds,
           verifiedOnly,
           limit: 50,
         }).catch(() => []);
@@ -162,7 +169,7 @@ export default async function SearchPage({
     const params = new URLSearchParams();
     const merged: Record<string, string | number | undefined> = {
       q,
-      category_id: categoryId,
+      category_id: categoryIdParam,
       make_id: makeId,
       model_id: modelId,
       generation_id: generationId,
@@ -269,14 +276,22 @@ export default async function SearchPage({
           </FilterSelect>
 
           {/* Part + listing */}
-          <FilterSelect label="Category" name="category_id" value={categoryId}>
-            <option value="">All categories</option>
-            {categories.map((c: any) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
-            ))}
-          </FilterSelect>
+          {categoryIds.length > 1 ? (
+            <input
+              type="hidden"
+              name="category_id"
+              value={categoryIdParam}
+            />
+          ) : (
+            <FilterSelect label="Category" name="category_id" value={categoryId}>
+              <option value="">All categories</option>
+              {categories.map((c: any) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </FilterSelect>
+          )}
           <label className="block">
             <span className="mb-1 block text-xs font-medium text-ink-500">
               Part / OEM number

@@ -1,39 +1,58 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { IconChevronLeft, IconChevronRight } from "@/components/ui/icons";
 
 /**
- * Centered snap carousel on mobile — one full card in the middle, half of the
- * previous card visible on the left and half of the next on the right.
- * Cards are 52% wide with 24% side padding, so every snap lands a card dead
- * center with the same half/half structure on both sides.
- * On sm+ it becomes a normal grid.
+ * Horizontal snap carousel for product rails.
+ * - Mobile: swipe, ~1.2 cards visible so the next card peeks in.
+ * - sm+: exactly 4 cards per view; arrows scroll one viewport at a time.
+ * Arrows hide automatically at either end of the scroll range.
  */
-export function PeekRail({
-  children,
-  cols = "sm:grid-cols-4",
-}: {
-  children: React.ReactNode;
-  cols?: string;
-}) {
+export function PeekRail({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
+  const [canLeft, setCanLeft] = useState(false);
+  const [canRight, setCanRight] = useState(false);
 
-  // Open on the second card so the "half prev | full | half next" structure
-  // is visible immediately instead of blank padding on the left.
-  useEffect(() => {
+  const updateArrows = useCallback(() => {
     const el = ref.current;
-    const first = el?.firstElementChild as HTMLElement | null;
-    if (!el || !first) return;
-    const gap = parseFloat(getComputedStyle(el).columnGap) || 10;
-    el.scrollLeft = first.offsetWidth + gap;
+    if (!el) return;
+    setCanLeft(el.scrollLeft > 4);
+    setCanRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
   }, []);
 
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    updateArrows();
+    el.addEventListener("scroll", updateArrows, { passive: true });
+    const ro = new ResizeObserver(updateArrows);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener("scroll", updateArrows);
+      ro.disconnect();
+    };
+  }, [updateArrows]);
+
+  const scroll = (dir: 1 | -1) => {
+    const el = ref.current;
+    if (!el) return;
+    el.scrollBy({
+      left: dir * el.clientWidth * 0.85,
+      behavior: "smooth",
+    });
+  };
+
   return (
-    <div
-      ref={ref}
-      className={`-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-[25vw] pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:gap-3 sm:overflow-visible sm:px-0 sm:pb-0 ${cols}`}
-    >
-      {children}
+    <div className="relative">
+      <div
+        ref={ref}
+        className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:snap-proximity sm:px-0 sm:pb-0"
+      >
+        {children}
+      </div>
+      {canLeft ? <RailArrow dir="left" onClick={() => scroll(-1)} /> : null}
+      {canRight ? <RailArrow dir="right" onClick={() => scroll(1)} /> : null}
     </div>
   );
 }
@@ -41,8 +60,30 @@ export function PeekRail({
 /** Each carousel item — wrap every card in this so widths are explicit. */
 export function PeekItem({ children }: { children: React.ReactNode }) {
   return (
-    <div className="w-[50vw] shrink-0 snap-center sm:w-auto sm:shrink">
+    <div className="w-[72vw] shrink-0 snap-start sm:w-[calc(25%-9px)]">
       {children}
     </div>
+  );
+}
+
+function RailArrow({
+  dir,
+  onClick,
+}: {
+  dir: "left" | "right";
+  onClick: () => void;
+}) {
+  const Icon = dir === "left" ? IconChevronLeft : IconChevronRight;
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={dir === "left" ? "Scroll left" : "Scroll right"}
+      className={`tap absolute top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-surface-200 bg-white text-ink-700 shadow-md transition hover:border-brand-300 hover:text-brand-700 ${
+        dir === "left" ? "left-1 sm:-left-4" : "right-1 sm:-right-4"
+      }`}
+    >
+      <Icon className="h-5 w-5" />
+    </button>
   );
 }

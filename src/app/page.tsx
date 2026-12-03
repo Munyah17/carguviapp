@@ -24,8 +24,38 @@ import { isSupabaseConfigured } from "@/lib/env";
 
 export const dynamic = "force-dynamic";
 
-// Top-level category slugs worth featuring as their own sections.
-const FEATURED_SLUGS = ["engines", "gearboxes", "suspension", "brakes", "electrical"];
+// Homepage product rails — the catalogue's top-level categories merged
+// into 5 buyer-intent sections. Display-only grouping: vendors still list
+// parts under the real categories, and "See all" deep-links to a
+// multi-category search.
+const FEATURED_SECTIONS: { title: string; slugs: string[] }[] = [
+  {
+    title: "Engine & Drivetrain",
+    slugs: ["engines", "gearboxes", "clutch", "drivetrain"],
+  },
+  {
+    title: "Suspension & Brakes",
+    slugs: ["suspension", "steering", "brakes"],
+  },
+  {
+    title: "Electrical & Lighting",
+    slugs: ["electrical", "batteries", "car-audio"],
+  },
+  { title: "Tyres & Wheels", slugs: ["tyres", "wheels"] },
+  {
+    title: "Service Kits & Accessories",
+    slugs: [
+      "accessories",
+      "body-parts",
+      "cooling",
+      "interior",
+      "glass",
+      "fuel-system",
+      "exhaust",
+      "ac-climate",
+    ],
+  },
+];
 
 export default async function HomePage() {
   const configured = isSupabaseConfigured();
@@ -36,7 +66,11 @@ export default async function HomePage() {
   let vehicles: any[] = [];
   let slides: HeroSlide[] = [];
   let makes: any[] = [];
-  let featuredSections: { category: any; products: any[] }[] = [];
+  let featuredSections: {
+    title: string;
+    seeAllHref: string;
+    products: any[];
+  }[] = [];
 
   if (configured) {
     try {
@@ -56,17 +90,34 @@ export default async function HomePage() {
       slides = slideRes as HeroSlide[];
       makes = mk;
 
-      // Products for featured category sections — one batched query for
-      // all categories, grouped by parent, instead of a query per category.
-      const featured = categories.filter((c) =>
-        FEATURED_SLUGS.includes(c.slug),
-      );
+      // Products for featured sections — one batched query for every
+      // member category, grouped by parent, then merged per section.
+      const sectionCats = FEATURED_SECTIONS.map((s) => ({
+        ...s,
+        cats: categories.filter((c) => s.slugs.includes(c.slug)),
+      })).filter((s) => s.cats.length > 0);
       const grouped = await getProductsForCategories(
-        featured.map((c) => c.id),
+        sectionCats.flatMap((s) => s.cats.map((c: any) => c.id)),
         8,
       );
-      featuredSections = featured
-        .map((c) => ({ category: c, products: grouped.get(c.id) ?? [] }))
+      featuredSections = sectionCats
+        .map((s) => {
+          const products = s.cats
+            .flatMap((c: any) => grouped.get(c.id) ?? [])
+            .sort(
+              (a: any, b: any) =>
+                Date.parse(b.carguvi_verified_at ?? 0) -
+                Date.parse(a.carguvi_verified_at ?? 0),
+            )
+            .slice(0, 8);
+          return {
+            title: s.title,
+            seeAllHref: `/search?category_id=${s.cats
+              .map((c: any) => c.id)
+              .join(",")}`,
+            products,
+          };
+        })
         .filter((s) => s.products.length > 0);
     } catch (err) {
       // A DB outage should degrade the homepage to its empty state, not
@@ -296,26 +347,26 @@ export default async function HomePage() {
         ) : null}
 
         {/* Featured category sections */}
-        {featuredSections.map(({ category, products }) => (
-          <section key={category.id} className="pb-6">
+        {featuredSections.map(({ title, seeAllHref, products }) => (
+          <section key={title} className="pb-6">
             <div className="mb-3 flex items-center justify-between">
               <h2 className="text-base font-semibold text-ink-900">
-                {category.name}
+                {title}
               </h2>
               <Link
-                href={`/search?category_id=${category.id}`}
+                href={seeAllHref}
                 className="tap flex items-center text-sm font-medium text-brand-700"
               >
                 See all <IconChevronRight className="h-4 w-4" />
               </Link>
             </div>
-            <PeekRail cols="sm:grid-cols-4">
+            <PeekRail>
               {products.slice(0, 8).map((p: any) => (
                 <PeekItem key={p.id}>
                   <ProductCard product={p} />
                 </PeekItem>
               ))}
-              {rowFillers(Math.min(products.length, 8), category).map(
+              {rowFillers(Math.min(products.length, 8), seeAllHref, title).map(
                 (f, i) => (
                   <PeekItem key={`fill-${i}`}>
                     <RailFillTile {...f} />
@@ -335,13 +386,17 @@ export default async function HomePage() {
                 Verified near you
               </h2>
             </div>
-            <PeekRail cols="sm:grid-cols-4">
+            <PeekRail>
               {verified.slice(0, 8).map((p) => (
                 <PeekItem key={p.id}>
                   <ProductCard product={p} />
                 </PeekItem>
               ))}
-              {rowFillers(Math.min(verified.length, 8)).map((f, i) => (
+              {rowFillers(
+                Math.min(verified.length, 8),
+                "/search?verified=1",
+                "verified parts",
+              ).map((f, i) => (
                 <PeekItem key={`fill-${i}`}>
                   <RailFillTile {...f} />
                 </PeekItem>
@@ -383,12 +438,16 @@ type RailFiller = {
  * CTA tiles that complete a product rail's last grid row — the 4-column
  * desktop grid never renders an empty cell. At most 3 are ever needed.
  */
-function rowFillers(shown: number, category?: any): RailFiller[] {
+function rowFillers(
+  shown: number,
+  seeAllHref: string,
+  sectionTitle: string,
+): RailFiller[] {
   const fillers: RailFiller[] = [
     {
       icon: IconChevronRight,
-      label: category ? `All ${category.name}` : "Browse all parts",
-      href: category ? `/search?category_id=${category.id}` : "/search",
+      label: `All ${sectionTitle}`,
+      href: seeAllHref,
     },
     { icon: IconSearch, label: "Request a part", href: "/request-part" },
     { icon: IconShield, label: "Verified parts", href: "/search?verified=1" },
