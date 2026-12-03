@@ -413,7 +413,7 @@ export async function getProductsForCategories(
   return result;
 }
 
-/** "Verified near you" — recently Carguvi-confirmed products. */
+/** "Verified near you" — recently Autodealer-confirmed products. */
 export async function getVerifiedProducts(limit = 8) {
   const supabase = await createClient();
   const { data } = await supabase

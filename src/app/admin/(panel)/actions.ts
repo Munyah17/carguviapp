@@ -1,4 +1,4 @@
-﻿"use server";
+"use server";
 
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -48,8 +48,8 @@ export async function setVendorStatus(
           : `Storefront ${status}`,
       body:
         status === "approved"
-          ? `${before.business_name} has been verified and approved on Carguvi.`
-          : `Your storefront status changed to ${status}. Contact Carguvi support.`,
+          ? `${before.business_name} has been verified and approved on Autodealer.`
+          : `Your storefront status changed to ${status}. Contact Autodealer support.`,
     });
   }
   await admin.from("audit_logs").insert({

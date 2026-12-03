@@ -371,7 +371,7 @@ export default async function SearchPage({
                 className="h-4 w-4 rounded border-surface-300 text-brand-700"
               />
               <IconShield className="h-4 w-4 text-brand-600" />
-              Carguvi confirmed
+              Autodealer confirmed
             </label>
             <label className="flex items-center gap-2 text-sm text-ink-700">
               <input
@@ -527,13 +527,7 @@ function SearchResultRow({ product: p }: { product: any }) {
             {formatPrice(p.price, p.currency)}
           </p>
           <p className="mt-0.5 truncate text-xs text-ink-400">
-            {[
-              p.vendor?.business_name,
-              p.vendor?.operating_area,
-              p.vendor?.city ?? "Zimbabwe",
-            ]
-              .filter(Boolean)
-              .join(" · ")}
+            {p.vendor?.business_name}
           </p>
           <div className="mt-1 flex items-center gap-2 text-[11px]">
             {p.pickup_available ? (

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useActionState } from "react";
 import Link from "next/link";
@@ -14,9 +14,9 @@ export default function VendorApplyPage() {
 
   return (
     <div className="mx-auto max-w-lg px-4 py-8 pb-10">
-      <h1 className="text-2xl font-bold text-ink-900">Sell on Carguvi</h1>
+      <h1 className="text-2xl font-bold text-ink-900">Sell on Autodealer</h1>
       <p className="mt-1 text-sm text-ink-500">
-        Open a digital storefront for your parts business. A Carguvi admin will
+        Open a digital storefront for your parts business. A Autodealer admin will
         verify your shop before it goes live.
       </p>
 
@@ -42,12 +42,12 @@ export default function VendorApplyPage() {
           <Input
             name="physical_address"
             required
-            placeholder="e.g. Stand 12, Kaguvi Street"
+            placeholder="e.g. Shop C3, Cyrus Mall, Harare"
           />
         </Field>
         <div className="grid grid-cols-2 gap-3">
           <Field label="Operating area">
-            <Input name="operating_area" placeholder="Kaguvi Street" />
+            <Input name="operating_area" placeholder="Cyrus Mall" />
           </Field>
           <Field label="City">
             <Select name="city" defaultValue="Harare">

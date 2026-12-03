@@ -1,7 +1,7 @@
 /**
  * Payment abstraction.
  *
- * Carguvi never hard-codes a provider. `getPaymentProvider()` resolves the
+ * Autodealer never hard-codes a provider. `getPaymentProvider()` resolves the
  * configured provider; the mock provider is used in local/demo environments
  * until real rails (Paynow, EcoCash, ZIPIT) are configured.
  */

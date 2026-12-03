@@ -17,7 +17,7 @@ export function Logo({ className = "h-7" }: { className?: string }) {
         />
       </svg>
       <span className="text-lg font-bold tracking-tight text-brand-900">
-        Carguvi
+        Autodealer
       </span>
     </Link>
   );
@@ -27,7 +27,7 @@ const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/search", label: "Shop Parts" },
   { href: "/request-part", label: "Request a Part" },
-  { href: "/vendor/apply", label: "Sell on Carguvi" },
+  { href: "/vendor/apply", label: "Sell on Autodealer" },
 ];
 
 export async function Header() {

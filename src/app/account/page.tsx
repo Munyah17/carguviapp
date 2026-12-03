@@ -64,7 +64,7 @@ export default async function AccountPage() {
             className="tap flex items-center justify-between rounded-xl border border-dashed border-brand-300 bg-brand-50/50 p-4"
           >
             <div>
-              <p className="font-semibold text-brand-900">Sell on Carguvi</p>
+              <p className="font-semibold text-brand-900">Sell on Autodealer</p>
               <p className="text-xs text-ink-500">
                 Apply for a vendor storefront
               </p>
@@ -73,10 +73,10 @@ export default async function AccountPage() {
           </Link>
         )}
         {roles.includes("enumerator") ? (
-          <RoleLink href="/enumerator" label="Carguvi verification tasks" />
+          <RoleLink href="/enumerator" label="Autodealer verification tasks" />
         ) : null}
         {roles.includes("admin") || roles.includes("super_admin") ? (
-          <RoleLink href="/admin" label="Carguvi operations" />
+          <RoleLink href="/admin" label="Autodealer operations" />
         ) : null}
       </div>
 

@@ -87,7 +87,7 @@ function Section({ title, orders }: { title: string; orders: any[] }) {
               </div>
               <p className="mt-1 text-xs text-ink-400">
                 {timeAgo(o.created_at)} Â·{" "}
-                {o.fulfillment_type === "pickup" ? "Pickup" : "Carguvi Delivery"} Â·{" "}
+                {o.fulfillment_type === "pickup" ? "Pickup" : "Autodealer Delivery"} Â·{" "}
                 {o.orders?.profiles?.full_name ?? "Customer"}
               </p>
               <ul className="mt-2 text-sm text-ink-700">

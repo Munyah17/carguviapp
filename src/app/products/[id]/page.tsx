@@ -242,7 +242,7 @@ export default async function ProductPage({
             ) : null}
             {product.delivery_available ? (
               <span className="flex items-center gap-1.5 text-ink-700">
-                <IconTruck className="h-4 w-4 text-ink-400" /> Carguvi Delivery
+                <IconTruck className="h-4 w-4 text-ink-400" /> Autodealer Delivery
               </span>
             ) : null}
           </div>

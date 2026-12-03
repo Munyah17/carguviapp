@@ -33,7 +33,7 @@ export function VendorProfileForm({ vendor }: { vendor: any }) {
       </Field>
       <div className="grid grid-cols-2 gap-3">
         <Field label="Operating area">
-          <Input name="operating_area" defaultValue={vendor.operating_area ?? ""} placeholder="Kaguvi Street" />
+          <Input name="operating_area" defaultValue={vendor.operating_area ?? ""} placeholder="Cyrus Mall" />
         </Field>
         <Field label="City">
           <Input name="city" defaultValue={vendor.city ?? "Harare"} />
@@ -42,7 +42,7 @@ export function VendorProfileForm({ vendor }: { vendor: any }) {
 
       <h3 className="mt-2 font-semibold text-ink-900">Payout details</h3>
       <p className="-mt-2 text-xs text-ink-500">
-        Used by Carguvi to remit your earnings. Only visible to you and Carguvi
+        Used by Autodealer to remit your earnings. Only visible to you and Autodealer
         operations.
       </p>
       <div className="grid grid-cols-2 gap-3">

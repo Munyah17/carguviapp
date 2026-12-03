@@ -91,7 +91,7 @@ export default async function VendorStaffPage() {
           <h2 className="font-semibold text-ink-900">Add employee</h2>
           <p className="text-xs text-ink-500">
             Creates a login for your employee — share the email and password with
-            them. If they already have a Carguvi account, it gets linked instead.
+            them. If they already have a Autodealer account, it gets linked instead.
           </p>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Field label="Full name">

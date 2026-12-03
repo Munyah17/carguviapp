@@ -41,7 +41,7 @@ export default async function VendorPage({
               {vendor.business_name}
               {vendor.is_verified ? (
                 <Badge tone="blue">
-                  <IconShield className="h-3.5 w-3.5" /> Carguvi Verified
+                  <IconShield className="h-3.5 w-3.5" /> Autodealer Verified
                 </Badge>
               ) : null}
             </h1>
@@ -90,7 +90,7 @@ export default async function VendorPage({
           ) : null}
           {location?.delivery_available ? (
             <span className="flex items-center gap-1.5 text-ink-700">
-              <IconTruck className="h-4 w-4 text-ink-400" /> Carguvi Delivery
+              <IconTruck className="h-4 w-4 text-ink-400" /> Autodealer Delivery
             </span>
           ) : null}
         </div>

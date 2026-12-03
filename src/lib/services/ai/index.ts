@@ -8,7 +8,7 @@
  * IMPORTANT: AI is advisory infrastructure. It assists with search
  * interpretation, reminders and listing quality — it never decides
  * inventory truth. Stock state only changes via vendor action, order
- * transactions, or Carguvi verification.
+ * transactions, or Autodealer verification.
  */
 
 export interface SearchInterpretation {
@@ -129,7 +129,7 @@ class GroqProvider implements AIProvider {
   }): Promise<string> {
     try {
       const raw = await this.chat(
-        `Write a short, friendly WhatsApp-style reminder from Carguvi to a parts vendor asking them to confirm stale listings. Return JSON {"text": string}. Max 3 sentences, plain text.`,
+        `Write a short, friendly WhatsApp-style reminder from Autodealer to a parts vendor asking them to confirm stale listings. Return JSON {"text": string}. Max 3 sentences, plain text.`,
         JSON.stringify(input),
       );
       const parsed = JSON.parse(raw);

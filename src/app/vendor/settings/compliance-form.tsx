@@ -36,7 +36,7 @@ export function ComplianceDocs({ documents }: { documents: any[] }) {
       <p className="mt-1 text-xs leading-relaxed text-ink-500">
         Completely optional — but adding your registration certificate, tax
         clearance or PRAZ number earns the{" "}
-        <strong>Carguvi Verified</strong> badge faster, unlocks bigger payouts,
+        <strong>Autodealer Verified</strong> badge faster, unlocks bigger payouts,
         and makes corporate buyers more likely to order from you.
       </p>
 

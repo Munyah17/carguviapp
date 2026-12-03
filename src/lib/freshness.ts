@@ -1,14 +1,14 @@
 import { daysSince, timeAgo } from "./format";
 
 export type FreshnessState =
-  | "carguvi_fresh"     // Carguvi physically confirmed recently
+  | "carguvi_fresh"     // Autodealer physically confirmed recently
   | "seller_fresh"      // Vendor recently confirmed/updated
   | "needs_confirmation" // Stale
   | "unavailable";      // Out of stock / sold / not confirmed
 
 export interface FreshnessInfo {
   state: FreshnessState;
-  /** Customer-facing label, e.g. "Carguvi confirmed 2 days ago" */
+  /** Customer-facing label, e.g. "Autodealer confirmed 2 days ago" */
   label: string;
   /** Secondary line, e.g. "Seller updated 6 hours ago" */
   detail: string;
@@ -41,7 +41,7 @@ export function getFreshness(product: {
   if (carguviDays !== null && carguviDays <= CARGUVI_FRESH_DAYS) {
     return {
       state: "carguvi_fresh",
-      label: `Carguvi confirmed ${carguviDays === 0 ? "today" : timeAgo(product.carguvi_verified_at)}`,
+      label: `Autodealer confirmed ${carguviDays === 0 ? "today" : timeAgo(product.carguvi_verified_at)}`,
       detail:
         sellerDays !== null
           ? `Seller updated ${timeAgo(product.seller_updated_at)}`
@@ -53,7 +53,7 @@ export function getFreshness(product: {
     return {
       state: "seller_fresh",
       label: `Seller confirmed ${sellerDays === 0 ? "today" : timeAgo(product.seller_confirmed_at ?? product.seller_updated_at)}`,
-      detail: "Awaiting Carguvi check",
+      detail: "Awaiting Autodealer check",
     };
   }
 

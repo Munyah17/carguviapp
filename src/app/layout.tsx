@@ -19,9 +19,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://autodealer.co.zw"),
   title: {
-    default: "Carguvi — Find the part. Trust the source.",
-    template: "%s — Carguvi",
+    default: "Autodealer — Find the part. Trust the source.",
+    template: "%s — Autodealer",
   },
   description:
     "Zimbabwe's vehicle-parts marketplace. Search parts, compare verified vendors, buy with confidence.",

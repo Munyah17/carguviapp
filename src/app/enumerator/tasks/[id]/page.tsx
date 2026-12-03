@@ -54,7 +54,7 @@ export default async function VerificationTaskPage({
       {product ? (
         <div className="mt-4 rounded-xl border border-surface-200 bg-white p-4">
           <p className="text-xs font-medium uppercase tracking-wide text-ink-400">
-            Listing on Carguvi
+            Listing on Autodealer
           </p>
           <p className="mt-1 font-semibold text-ink-900">{product.title}</p>
           <p className="mt-1 text-sm text-ink-700">
@@ -118,7 +118,7 @@ export default async function VerificationTaskPage({
             Submit verification
           </Button>
           <p className="text-xs text-ink-400">
-            Customers will see &quot;Carguvi confirmed&quot; — the internal
+            Customers will see &quot;Autodealer confirmed&quot; — the internal
             process stays invisible.
           </p>
         </form>

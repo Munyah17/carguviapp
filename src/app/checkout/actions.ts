@@ -302,7 +302,7 @@ export async function placeOrder(formData: FormData): Promise<{ error?: string }
           user_id: ownerId,
           type: "order",
           title: "New order received",
-          body: `${vo.items.length} item(s) — ${vo.fulfillment === "pickup" ? "customer pickup" : "Carguvi Delivery"}.`,
+          body: `${vo.items.length} item(s) — ${vo.fulfillment === "pickup" ? "customer pickup" : "Autodealer Delivery"}.`,
           data: { order_id: order.id },
         });
       }

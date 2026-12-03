@@ -5,7 +5,7 @@ import { RequestForm } from "./request-form";
 export const metadata = {
   title: "Request a part — custom import",
   description:
-    "Can't find it locally? Carguvi imports parts from South Africa, Dubai and China. Quotation and timeline within 48 hours.",
+    "Can't find it locally? Autodealer imports parts from South Africa, Dubai and China. Quotation and timeline within 48 hours.",
 };
 
 export default async function RequestPartPage({
@@ -25,7 +25,7 @@ export default async function RequestPartPage({
         Can&apos;t find it? We&apos;ll source it.
       </h1>
       <p className="mt-2 text-sm leading-relaxed text-ink-600">
-        Tell us the part you need. Carguvi imports from{" "}
+        Tell us the part you need. Autodealer imports from{" "}
         <strong>South Africa</strong>, <strong>Dubai</strong>,{" "}
         <strong>China</strong> and <strong>Japan</strong> — we&apos;ll come back
         to you with a quotation and delivery timeline{" "}

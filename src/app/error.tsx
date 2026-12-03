@@ -25,7 +25,7 @@ export default function GlobalError({
       </h1>
       <p className="mt-2 text-sm text-ink-500">
         {notConfigured
-          ? "Carguvi's Supabase environment variables are not set on this deployment. Once configured, this page will show live marketplace data."
+          ? "Autodealer's Supabase environment variables are not set on this deployment. Once configured, this page will show live marketplace data."
           : "We hit an unexpected error. Please try again."}
       </p>
       <div className="mt-6 flex gap-3">

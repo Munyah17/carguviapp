@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Carguvi",
-    short_name: "Carguvi",
+    name: "Autodealer",
+    short_name: "Autodealer",
     description:
       "Find vehicle parts in Zimbabwe — verified stock, trusted vendors, pickup or delivery.",
     start_url: "/",

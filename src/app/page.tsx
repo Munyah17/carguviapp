@@ -41,9 +41,13 @@ const FEATURED_SECTIONS: { title: string; slugs: string[] }[] = [
     title: "Electrical & Lighting",
     slugs: ["electrical", "batteries", "car-audio"],
   },
+  {
+    title: "Service Kits",
+    slugs: ["service-kits", "service-kit"],
+  },
   { title: "Tyres & Wheels", slugs: ["tyres", "wheels"] },
   {
-    title: "Service Kits & Accessories",
+    title: "Accessories & More",
     slugs: [
       "accessories",
       "body-parts",
@@ -255,7 +259,7 @@ export default async function HomePage() {
           )
         ) : (
           <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-            Carguvi is live, but the marketplace database isn&apos;t connected
+            Autodealer is live, but the marketplace database isn&apos;t connected
             yet. Set the Supabase environment variables to enable search and
             ordering.
           </div>
@@ -266,8 +270,8 @@ export default async function HomePage() {
           {[
             {
               icon: IconShield,
-              title: "Carguvi confirmed",
-              body: "Field agents physically verify stock on Kaguvi Street.",
+              title: "Autodealer confirmed",
+              body: "Field agents physically verify stock at our Cyrus Mall store.",
             },
             {
               icon: IconTruck,
@@ -407,7 +411,7 @@ export default async function HomePage() {
 
         {/* Vendor CTA */}
         <section className="mb-10 overflow-hidden rounded-2xl bg-gradient-to-br from-ink-900 to-brand-900 p-6 text-white sm:p-8">
-          <h2 className="text-xl font-bold">Got parts on Kaguvi Street?</h2>
+          <h2 className="text-xl font-bold">Got parts to sell?</h2>
           <p className="mt-1 max-w-md text-sm text-white/80">
             Reach buyers across Zimbabwe. List stock, confirm availability in
             one tap, get paid on delivery.

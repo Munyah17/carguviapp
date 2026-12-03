@@ -34,7 +34,7 @@ export class PaynowProvider implements PaymentProvider {
       id: this.integrationId,
       reference: intent.reference,
       amount: intent.amount.toFixed(2),
-      additionalinfo: `Carguvi order ${intent.reference}`,
+      additionalinfo: `Autodealer order ${intent.reference}`,
       returnurl: this.returnUrl,
       resulturl: this.resultUrl,
       authemail: "",
@@ -92,7 +92,7 @@ export class PaynowProvider implements PaymentProvider {
 export function createPaynowProvider(): PaynowProvider | null {
   const id = process.env.PAYNOW_INTEGRATION_ID;
   const key = process.env.PAYNOW_INTEGRATION_KEY;
-  const base = process.env.NEXT_PUBLIC_BASE_URL ?? "https://carguviapp.vercel.app";
+  const base = process.env.NEXT_PUBLIC_BASE_URL ?? "https://autodealer.co.zw";
   if (!id || !key) return null;
   return new PaynowProvider(
     id,

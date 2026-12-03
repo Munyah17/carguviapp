@@ -232,7 +232,7 @@ export function ProductForm({
             defaultChecked={product?.delivery_available ?? true}
             className="h-4 w-4"
           />
-          Carguvi Delivery
+          Autodealer Delivery
         </label>
       </div>
 

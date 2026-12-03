@@ -126,7 +126,7 @@ export function LocationForm({ location }: { location?: Location }) {
         <Field label="Area">
           <Input
             name="area"
-            placeholder="Kaguvi Street"
+            placeholder="Cyrus Mall"
             defaultValue={location?.area ?? ""}
           />
         </Field>

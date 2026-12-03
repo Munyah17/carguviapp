@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -69,12 +69,12 @@ export function MobileMenu({ signedIn, isVendor, isAdmin, isEnumerator }: Props)
       links: signedIn
         ? [
             { href: "/account", label: "Sign out (account page)" },
-            { href: "/vendor/apply", label: "Sell on Carguvi" },
+            { href: "/vendor/apply", label: "Sell on Autodealer" },
           ]
         : [
             { href: "/login", label: "Sign in" },
             { href: "/auth/register", label: "Get Started" },
-            { href: "/vendor/apply", label: "Sell on Carguvi" },
+            { href: "/vendor/apply", label: "Sell on Autodealer" },
           ],
     },
   ];
@@ -100,7 +100,7 @@ export function MobileMenu({ signedIn, isVendor, isAdmin, isEnumerator }: Props)
           />
           <div className="animate-slide-in-left absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-white shadow-xl">
             <div className="flex items-center justify-between border-b border-surface-100 px-4 py-3">
-              <span className="text-base font-bold text-brand-900">Carguvi</span>
+              <span className="text-base font-bold text-brand-900">Autodealer</span>
               <button
                 onClick={() => setOpen(false)}
                 aria-label="Close menu"

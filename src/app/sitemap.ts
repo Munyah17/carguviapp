@@ -1,7 +1,7 @@
-﻿import type { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 import { isSupabaseConfigured } from "@/lib/env";
 
-const BASE = process.env.NEXT_PUBLIC_BASE_URL ?? "https://carguviapp.vercel.app";
+const BASE = process.env.NEXT_PUBLIC_BASE_URL ?? "https://autodealer.co.zw";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [

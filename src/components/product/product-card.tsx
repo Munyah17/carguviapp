@@ -3,7 +3,6 @@ import type { ProductListItem } from "@/lib/types";
 import { formatPrice } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { CardActions } from "./card-actions";
-import { IconPin } from "@/components/ui/icons";
 
 /**
  * Fixed-template commerce tile — every slot has a reserved height so cards in
@@ -66,18 +65,6 @@ export function ProductCard({
           {outOfStock
             ? "Currently unavailable"
             : product.description || product.vendor?.business_name || ""}
-        </p>
-        <p className="mt-1 flex min-h-4 items-start gap-1 text-xs leading-4 text-ink-400">
-          <IconPin className="mt-0.5 h-3 w-3 shrink-0 text-brand-600" />
-          <span className="line-clamp-2">
-            {[
-              product.vendor?.business_name,
-              product.vendor?.operating_area?.replace(/\bstreet\b/gi, "St"),
-              (product.vendor?.city ?? "Zimbabwe").replace(/zimbabwe/i, "Zim"),
-            ]
-              .filter(Boolean)
-              .join(", ")}
-          </span>
         </p>
         <div className="mt-auto pt-2">
           <CardActions productId={product.id} disabled={outOfStock} />

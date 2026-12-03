@@ -149,7 +149,7 @@ export default async function OrderDetailPage({
                 <div className="flex gap-2 text-sm text-ink-700">
                   <IconTruck className="mt-0.5 h-4 w-4 shrink-0 text-ink-400" />
                   <div>
-                    <p className="font-medium">Carguvi Delivery</p>
+                    <p className="font-medium">Autodealer Delivery</p>
                     {order.addresses ? (
                       <p className="text-ink-500">
                         {order.addresses.line1}, {order.addresses.area},{" "}

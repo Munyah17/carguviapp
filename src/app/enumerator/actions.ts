@@ -1,4 +1,4 @@
-﻿"use server";
+"use server";
 
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -85,7 +85,7 @@ export async function submitVerification(formData: FormData) {
     });
   }
 
-  // Carguvi confirmation stamp â€” the product's public freshness timestamp.
+  // Autodealer confirmation stamp â€” the product's public freshness timestamp.
   if (task.product_id) {
     await admin
       .from("products")

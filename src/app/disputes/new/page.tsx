@@ -1,4 +1,4 @@
-﻿import { redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/button";
 import { Field, Select, Textarea } from "@/components/ui/input";
@@ -40,7 +40,7 @@ export default async function NewDisputePage({
     <div className="mx-auto max-w-md px-4 py-6 pb-10">
       <h1 className="text-xl font-bold text-ink-900">Report a problem</h1>
       <p className="mt-1 text-sm text-ink-500">
-        Carguvi support will review and follow up.
+        Autodealer support will review and follow up.
       </p>
       <form action={createDispute} className="mt-5 flex flex-col gap-4">
         <input type="hidden" name="order_id" value={o?.id ?? ""} />

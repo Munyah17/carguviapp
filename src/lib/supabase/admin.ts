@@ -4,7 +4,7 @@ import type { Database } from "@/lib/database.types";
 /**
  * Service-role client. Server-only — bypasses RLS.
  * Use only for operations the platform performs on behalf of the system
- * (e.g. writing audit logs, applying Carguvi verification stamps, cron jobs).
+ * (e.g. writing audit logs, applying Autodealer verification stamps, cron jobs).
  */
 export function createAdminClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

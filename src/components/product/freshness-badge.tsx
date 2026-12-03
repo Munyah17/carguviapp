@@ -9,7 +9,7 @@ const toneMap = {
   unavailable: "red",
 } as const;
 
-/** Customer-facing freshness: shows "Carguvi confirmed", never internals. */
+/** Customer-facing freshness: shows "Autodealer confirmed", never internals. */
 export function FreshnessBadge({
   product,
   showDetail = false,

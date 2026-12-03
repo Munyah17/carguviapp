@@ -1,7 +1,7 @@
 /**
  * Delivery abstraction.
  *
- * Customers see "Carguvi Delivery" — the provider behind it is replaceable
+ * Customers see "Autodealer Delivery" — the provider behind it is replaceable
  * (local courier, InDrive-style drivers, FedEx, etc.). The mock local
  * provider prices by distance within a configurable operating radius.
  */

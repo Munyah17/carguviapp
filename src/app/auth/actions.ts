@@ -50,7 +50,7 @@ export async function signIn(
   // Staff portals are role-gated — wrong portal = sign back out.
   if (portal === "admin" && !roles.some((r) => r === "admin" || r === "super_admin")) {
     await supabase.auth.signOut();
-    return { error: "This portal is for Carguvi administrators only." };
+    return { error: "This portal is for Autodealer administrators only." };
   }
   if (portal === "super" && !roles.includes("super_admin")) {
     await supabase.auth.signOut();

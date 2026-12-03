@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE = process.env.NEXT_PUBLIC_BASE_URL ?? "https://carguviapp.vercel.app";
+const BASE = process.env.NEXT_PUBLIC_BASE_URL ?? "https://autodealer.co.zw";
 
 export default function robots(): MetadataRoute.Robots {
   return {

@@ -35,7 +35,7 @@ export default async function GaragePage() {
           <IconCar className="mx-auto h-10 w-10 text-ink-300" />
           <p className="mt-3 font-medium text-ink-700">No vehicles yet</p>
           <p className="mt-1 text-sm text-ink-500">
-            Add your car so Carguvi can show parts that fit it.
+            Add your car so Autodealer can show parts that fit it.
           </p>
           <ButtonLink href="/garage/add" className="mt-4">
             Add your first vehicle

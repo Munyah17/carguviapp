@@ -37,6 +37,13 @@ const COLS: { title: string; links: { href: string; label: string }[] }[] = [
       { href: "/login", label: "Sign in" },
     ],
   },
+  {
+    title: "Contact",
+    links: [
+      { href: "https://wa.me/263773909307", label: "+263 77 390 9307 (WhatsApp)" },
+      { href: "mailto:info@autodealer.co.zw", label: "info@autodealer.co.zw" },
+    ],
+  },
 ];
 
 export function Footer() {
@@ -53,7 +60,7 @@ export function Footer() {
                   className="fill-white"
                 />
               </svg>
-              <span className="text-lg font-bold text-white">Carguvi</span>
+              <span className="text-lg font-bold text-white">Autodealer</span>
             </span>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink-400">
               Zimbabwe&apos;s vehicle-parts marketplace. Verified stock,
@@ -64,7 +71,7 @@ export function Footer() {
               Availability confirmed by field agents
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-5">
           {COLS.map((col) => (
             <nav key={col.title} aria-label={col.title}>
               <p className="text-xs font-semibold uppercase tracking-wider text-ink-500">
@@ -87,14 +94,18 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-10 flex flex-col gap-2 border-t border-ink-800 pt-5 text-xs text-ink-500 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            Shop C3, Cyrus Mall, Corner Mbuya Nehanda &amp; Speke, Harare ·
+            WhatsApp +263 77 390 9307 · info@autodealer.co.zw
+          </p>
           <a
             href="https://globalspaceweb.co.zw"
             target="_blank"
             rel="noopener noreferrer"
             className="tap hover:text-white"
           >
-            Â© {new Date().getFullYear()} Carguvi. Harare, Zimbabwe. Developed
-            and Powered By Global Space Web. +263 77 390 9307
+            Â© {new Date().getFullYear()} Autodealer. Developed and Powered By
+            Global Space Web.
           </a>
         </div>
       </div>

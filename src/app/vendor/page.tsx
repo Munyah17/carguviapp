@@ -54,7 +54,7 @@ export default async function VendorDashboard() {
           Application under review
         </h1>
         <p className="mt-2 text-sm text-ink-500">
-          Thanks, {vendor.business_name}. A Carguvi admin will verify your
+          Thanks, {vendor.business_name}. A Autodealer admin will verify your
           business and approve your storefront. You&apos;ll be notified.
         </p>
       </div>
@@ -122,7 +122,7 @@ export default async function VendorDashboard() {
             {vendor.operating_area ?? vendor.city}
             {vendor.is_verified ? (
               <Badge tone="blue">
-                <IconShield className="h-3 w-3" /> Carguvi Verified
+                <IconShield className="h-3 w-3" /> Autodealer Verified
               </Badge>
             ) : null}
           </p>
@@ -162,7 +162,7 @@ export default async function VendorDashboard() {
       {/* Earnings */}
       <div className="mt-3 rounded-xl border border-surface-200 bg-white p-4">
         <p className="text-xs font-medium text-ink-500">
-          Sales last 30 days (before Carguvi fees)
+          Sales last 30 days (before Autodealer fees)
         </p>
         <p className="mt-0.5 text-2xl font-bold text-ink-900">
           {formatPrice(
@@ -214,7 +214,7 @@ export default async function VendorDashboard() {
       {/* Quick actions */}
       <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <QuickAction href="/vendor/products/new" icon={<IconPlus className="h-5 w-5" />} label="Add product" />
-        <QuickAction href="/vendor/products" icon={<IconPackage className="h-5 w-5" />} label="Update stock" />
+        <QuickAction href="/vendor/inventory" icon={<IconPackage className="h-5 w-5" />} label="Update stock" />
         <QuickAction href="/vendor/confirmations" icon={<IconCheck className="h-5 w-5" />} label="Confirm listings" />
         <QuickAction href={`/vendors/${vendor.slug}`} icon={<IconStore className="h-5 w-5" />} label="View storefront" />
       </div>

@@ -1,4 +1,4 @@
-﻿"use server";
+"use server";
 
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -190,6 +190,115 @@ export async function updateAvailability(
   revalidatePath("/vendor/products");
 }
 
+/**
+ * Inventory management — update price, quantity and availability for one
+ * listing. Scoped to the vendor's own products; every change is logged to
+ * inventory_events so stock/price history stays auditable.
+ */
+export async function updateInventoryItem(formData: FormData) {
+  const { supabase, user, vendor } = await requireVendor();
+  const productId = String(formData.get("product_id") ?? "");
+  if (!productId) return;
+
+  const price = Number(formData.get("price"));
+  const quantityRaw = String(formData.get("quantity") ?? "").trim();
+  const availability = String(
+    formData.get("availability") ?? "unknown",
+  ) as Availability;
+
+  if (!Number.isFinite(price) || price < 0) return;
+
+  const { data: before } = await supabase
+    .from("products")
+    .select("price, quantity, availability")
+    .eq("id", productId)
+    .eq("vendor_id", vendor.id)
+    .single();
+  if (!before) return; // not this vendor's product
+
+  const quantity = quantityRaw === "" ? null : Number(quantityRaw);
+  if (quantity !== null && (!Number.isFinite(quantity) || quantity < 0)) return;
+
+  const { error } = await supabase
+    .from("products")
+    .update({
+      price,
+      quantity,
+      availability,
+      status: "active",
+      seller_updated_at: new Date().toISOString(),
+    })
+    .eq("id", productId)
+    .eq("vendor_id", vendor.id);
+  if (error) return;
+
+  const admin = createAdminClient();
+  const priceChanged = Number(before.price) !== price;
+  const availabilityChanged = before.availability !== availability;
+  const quantityChanged = (before.quantity ?? null) !== quantity;
+  const eventType = priceChanged
+    ? "price_change"
+    : availabilityChanged
+      ? "availability_change"
+      : "quantity_change";
+  await admin.from("inventory_events").insert({
+    product_id: productId,
+    actor_id: user.id,
+    event_type: eventType as any,
+    old_availability: before.availability as any,
+    new_availability: availability as any,
+    old_price: before.price,
+    new_price: price,
+    note: quantityChanged ? `Qty ${before.quantity ?? "—"} → ${quantity ?? "—"}` : null,
+  });
+  revalidatePath("/vendor/inventory");
+  revalidatePath("/vendor/products");
+}
+
+/** Bulk availability change — e.g. mark selected items out of stock. */
+export async function bulkSetAvailability(formData: FormData) {
+  const { supabase, user, vendor } = await requireVendor();
+  const availability = String(
+    formData.get("availability") ?? "",
+  ) as Availability;
+  const ids = formData
+    .getAll("product_id")
+    .map(String)
+    .filter(Boolean);
+  if (!ids.length || !availability) return;
+
+  const { data: before } = await supabase
+    .from("products")
+    .select("id, availability")
+    .in("id", ids)
+    .eq("vendor_id", vendor.id);
+  if (!before?.length) return;
+
+  const { error } = await supabase
+    .from("products")
+    .update({
+      availability,
+      status: "active",
+      seller_updated_at: new Date().toISOString(),
+    })
+    .in("id", before.map((p) => p.id))
+    .eq("vendor_id", vendor.id);
+  if (error) return;
+
+  const admin = createAdminClient();
+  await admin.from("inventory_events").insert(
+    before.map((p) => ({
+      product_id: p.id,
+      actor_id: user.id,
+      event_type: "availability_change",
+      old_availability: p.availability as any,
+      new_availability: availability as any,
+    })),
+  );
+  revalidatePath("/vendor/inventory");
+  revalidatePath("/vendor/products");
+}
+
 export async function confirmListing(productId: string, response: "available" | "sold") {
   const { supabase, user, vendor } = await requireVendor();
   const now = new Date().toISOString();
@@ -335,7 +444,7 @@ export async function rejectVendorOrder(vendorOrderId: string, reason?: string) 
       user_id: order.customer_id,
       type: "order",
       title: "A vendor could not fulfil your order",
-      body: reason ?? "The item is unavailable. Carguvi will assist with a refund or alternative.",
+      body: reason ?? "The item is unavailable. Autodealer will assist with a refund or alternative.",
       data: { order_id: vo.order_id },
     });
   }
@@ -705,7 +814,7 @@ export async function addStaffMember(formData: FormData) {
     return { error: "Password must be at least 6 characters." } as never;
   }
 
-  // Existing Carguvi account → just link it; otherwise create the login.
+  // Existing Autodealer account → just link it; otherwise create the login.
   const { data: existing } = await admin
     .from("profiles")
     .select("id")

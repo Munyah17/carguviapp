@@ -29,7 +29,7 @@ export default async function LoginPage({
         <SignInForm portal="customer" />
       </div>
       <p className="mt-6 text-center text-sm text-ink-500">
-        New to Carguvi?{" "}
+        New to Autodealer?{" "}
         <Link href="/auth/register" className="font-medium text-brand-700">
           Create an account
         </Link>
@@ -37,7 +37,7 @@ export default async function LoginPage({
       <p className="mt-2 text-center text-sm text-ink-500">
         Are you a parts business?{" "}
         <Link href="/vendor/apply" className="font-medium text-brand-700">
-          Apply to sell on Carguvi
+          Apply to sell on Autodealer
         </Link>
       </p>
     </div>
