@@ -30,6 +30,7 @@ export async function addVehicle(formData: FormData) {
 
   const { error } = await supabase.from("customer_vehicles").insert({
     user_id: user.id,
+    vehicle_type: String(formData.get("vehicle_type") ?? "") || null,
     make_id: makeId,
     model_id: modelId,
     generation_id: generationId,

@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { formatPrice } from "@/lib/format";
+import { getVehicleMakes, getVehicleModels } from "@/lib/queries";
 import { placeOrder } from "./actions";
 import { CheckoutForm } from "./checkout-form";
 import { IconPin, IconStore, IconTruck } from "@/components/ui/icons";
@@ -52,6 +53,18 @@ export default async function CheckoutPage() {
     .eq("user_id", user.id)
     .order("is_default", { ascending: false });
 
+  const [makes, models, primaryVehicle] = await Promise.all([
+    getVehicleMakes(),
+    getVehicleModels(),
+    supabase
+      .from("customer_vehicles")
+      .select("vehicle_type, make_id, model_id, year")
+      .eq("user_id", user.id)
+      .eq("is_primary", true)
+      .maybeSingle()
+      .then((r) => r.data),
+  ]);
+
   const groups = new Map<string, any[]>();
   for (const item of items) {
     const vid = (item as any).products.vendors.id;
@@ -86,6 +99,9 @@ export default async function CheckoutPage() {
         subtotal={subtotal}
         defaultName={profile?.full_name ?? ""}
         defaultPhone={profile?.phone ?? ""}
+        makes={makes}
+        models={models}
+        defaultVehicle={primaryVehicle}
         action={placeOrder}
       />
     </div>

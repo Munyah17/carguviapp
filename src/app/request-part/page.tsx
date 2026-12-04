@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/env";
+import { getVehicleMakes, getVehicleModels } from "@/lib/queries";
 import { RequestForm } from "./request-form";
 
 export const metadata = {
@@ -13,6 +14,10 @@ export default async function RequestPartPage({
 }: PageProps<"/request-part">) {
   const { part } = await searchParams;
   let user = null;
+  const [makes, models] = await Promise.all([
+    getVehicleMakes(),
+    getVehicleModels(),
+  ]);
   if (isSupabaseConfigured()) {
     const supabase = await createClient();
     const { data } = await supabase.auth.getUser();
@@ -36,6 +41,8 @@ export default async function RequestPartPage({
         <RequestForm
           prefillPart={typeof part === "string" ? part : ""}
           signedIn={!!user}
+          makes={makes}
+          models={models}
         />
       </div>
 

@@ -4,6 +4,10 @@ import { useState, useTransition } from "react";
 import { formatPrice } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { IconPin, IconStore, IconTruck } from "@/components/ui/icons";
+import {
+  VehiclePicker,
+  type VehicleOpt,
+} from "@/components/vehicle/vehicle-picker";
 
 interface Group {
   vendorId: string;
@@ -25,6 +29,9 @@ export function CheckoutForm({
   subtotal,
   defaultName,
   defaultPhone,
+  makes,
+  models,
+  defaultVehicle,
   action,
 }: {
   groups: Group[];
@@ -32,6 +39,14 @@ export function CheckoutForm({
   subtotal: number;
   defaultName?: string;
   defaultPhone?: string;
+  makes: VehicleOpt[];
+  models: VehicleOpt[];
+  defaultVehicle?: {
+    vehicle_type: string | null;
+    make_id: number;
+    model_id: number;
+    year: number | null;
+  } | null;
   action: (fd: FormData) => Promise<{ error?: string }>;
 }) {
   const [pending, startTransition] = useTransition();
@@ -145,6 +160,25 @@ export function CheckoutForm({
               className="h-11 w-full rounded-lg border border-surface-300 px-3 text-base sm:text-sm"
             />
           </label>
+        </div>
+      </section>
+
+      {/* Vehicle — helps vendors confirm fitment before fulfilment */}
+      <section className="rounded-xl border border-surface-200 bg-white p-4">
+        <h2 className="text-sm font-semibold text-ink-900">Your vehicle</h2>
+        <p className="mt-0.5 text-xs text-ink-500">
+          Optional — but it helps vendors confirm the parts fit before they
+          fulfil your order.
+        </p>
+        <div className="mt-3">
+          <VehiclePicker
+            makes={makes}
+            models={models}
+            defaultType={defaultVehicle?.vehicle_type}
+            defaultMakeId={defaultVehicle?.make_id}
+            defaultModelId={defaultVehicle?.model_id}
+            defaultYear={defaultVehicle?.year}
+          />
         </div>
       </section>
 

@@ -1,7 +1,10 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { getVehicleMakes, getVehicleModels } from "@/lib/queries";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select, Textarea } from "@/components/ui/input";
+import { VehiclePicker } from "@/components/vehicle/vehicle-picker";
+import { InquiryPhotoPicker } from "./photo-picker";
 import { createInquiry } from "./actions";
 
 export const metadata = { title: "Ask a vendor" };
@@ -20,6 +23,11 @@ export default async function NewInquiryPage({
     .select("id, business_name")
     .eq("status", "approved")
     .order("business_name");
+
+  const [makes, models] = await Promise.all([
+    getVehicleMakes(),
+    getVehicleModels(),
+  ]);
 
   return (
     <div className="mx-auto max-w-md px-4 py-6 pb-10">
@@ -67,6 +75,14 @@ export default async function NewInquiryPage({
             placeholder="e.g. Do you have a Mazda Demio new shape 1.3 petrol engine? My car is a 2011."
           />
         </Field>
+        <div>
+          <p className="mb-2 text-sm font-medium text-ink-900">
+            Your vehicle{" "}
+            <span className="font-normal text-ink-400">(optional)</span>
+          </p>
+          <VehiclePicker makes={makes} models={models} />
+        </div>
+        <InquiryPhotoPicker />
         <Button type="submit" size="lg">
           Send inquiry
         </Button>

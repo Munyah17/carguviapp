@@ -181,6 +181,12 @@ export async function placeOrder(formData: FormData): Promise<{ error?: string }
   const deliveryFee = vendorOrders.reduce((s, v) => s + v.deliveryFee, 0);
   const total = subtotal + deliveryFee;
 
+  // Optional vehicle details — helps vendors confirm fitment.
+  const vehicleType = String(formData.get("vehicle_type") ?? "") || null;
+  const vehicleMakeId = Number(formData.get("make_id")) || null;
+  const vehicleModelId = Number(formData.get("model_id")) || null;
+  const vehicleYear = Number(formData.get("vehicle_year")) || null;
+
   // Create the parent order
   const { data: order, error: orderErr } = await supabase
     .from("orders")
@@ -192,6 +198,10 @@ export async function placeOrder(formData: FormData): Promise<{ error?: string }
       delivery_fee: deliveryFee,
       total,
       delivery_address_id: addressId,
+      vehicle_type: vehicleType,
+      vehicle_make_id: vehicleMakeId,
+      vehicle_model_id: vehicleModelId,
+      vehicle_year: vehicleYear,
     })
     .select("id")
     .single();

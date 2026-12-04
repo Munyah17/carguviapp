@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select } from "@/components/ui/input";
+import { VEHICLE_TYPES } from "@/components/vehicle/vehicle-picker";
 
 interface Opt {
   id: number;
@@ -60,6 +61,15 @@ export function VehicleForm({
 
   return (
     <form action={action} className="mt-5 flex flex-col gap-4">
+      <Field label="Vehicle type">
+        <Select name="vehicle_type" defaultValue="car">
+          {VEHICLE_TYPES.map((t) => (
+            <option key={t.value} value={t.value}>
+              {t.label}
+            </option>
+          ))}
+        </Select>
+      </Field>
       <Field label="Make">
         <Select
           name="make_id"

@@ -19,6 +19,40 @@ export async function submitSourcingRequest(_prev: { error?: string }, formData:
 
   const admin = createAdminClient();
 
+  // Structured vehicle details — make/model names resolved for the
+  // human-readable description vendors see.
+  const vehicleType = String(formData.get("vehicle_type") ?? "") || null;
+  const makeId = Number(formData.get("make_id")) || null;
+  const modelId = Number(formData.get("model_id")) || null;
+  const vehicleYear = Number(formData.get("vehicle_year")) || null;
+  if (!makeId || !modelId || !vehicleYear) {
+    return { error: "Please select your vehicle type, make, model and year." };
+  }
+  const { data: make } = await admin
+    .from("vehicle_makes")
+    .select("name")
+    .eq("id", makeId)
+    .maybeSingle();
+  const { data: model } = await admin
+    .from("vehicle_models")
+    .select("name")
+    .eq("id", modelId)
+    .maybeSingle();
+  const typeLabel =
+    vehicleType === "bakkie"
+      ? "Bakkie"
+      : vehicleType
+        ? vehicleType[0].toUpperCase() + vehicleType.slice(1)
+        : null;
+  const vehicleDescription = [
+    typeLabel,
+    make?.name,
+    model?.name,
+    vehicleYear,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   // Photos: vehicle + part shots go to the public sourcing-photos bucket.
   async function uploadPhoto(field: string): Promise<string | null> {
     const file = formData.get(field);
@@ -42,7 +76,11 @@ export async function submitSourcingRequest(_prev: { error?: string }, formData:
     user_id: user?.id ?? null,
     name: String(formData.get("name") ?? "") || null,
     contact,
-    vehicle_description: String(formData.get("vehicle") ?? "") || null,
+    vehicle_description: vehicleDescription,
+    vehicle_type: vehicleType,
+    vehicle_make_id: makeId,
+    vehicle_model_id: modelId,
+    vehicle_year: vehicleYear,
     part_name: partName,
     part_number: String(formData.get("part_number") ?? "") || null,
     condition_pref: String(formData.get("condition") ?? "any"),

@@ -369,6 +369,7 @@ export type Database = {
           model_id: number
           nickname: string | null
           user_id: string
+          vehicle_type: string | null
           year: number | null
         }
         Insert: {
@@ -381,6 +382,7 @@ export type Database = {
           model_id: number
           nickname?: string | null
           user_id: string
+          vehicle_type?: string | null
           year?: number | null
         }
         Update: {
@@ -393,6 +395,7 @@ export type Database = {
           model_id?: number
           nickname?: string | null
           user_id?: string
+          vehicle_type?: string | null
           year?: number | null
         }
         Relationships: [
@@ -752,9 +755,14 @@ export type Database = {
           id: string
           message: string
           name: string | null
+          photo_url: string | null
           product_id: string | null
           status: Database["public"]["Enums"]["inquiry_status"]
           user_id: string | null
+          vehicle_make_id: number | null
+          vehicle_model_id: number | null
+          vehicle_type: string | null
+          vehicle_year: number | null
           vendor_id: string
         }
         Insert: {
@@ -763,9 +771,14 @@ export type Database = {
           id?: string
           message: string
           name?: string | null
+          photo_url?: string | null
           product_id?: string | null
           status?: Database["public"]["Enums"]["inquiry_status"]
           user_id?: string | null
+          vehicle_make_id?: number | null
+          vehicle_model_id?: number | null
+          vehicle_type?: string | null
+          vehicle_year?: number | null
           vendor_id: string
         }
         Update: {
@@ -774,9 +787,14 @@ export type Database = {
           id?: string
           message?: string
           name?: string | null
+          photo_url?: string | null
           product_id?: string | null
           status?: Database["public"]["Enums"]["inquiry_status"]
           user_id?: string | null
+          vehicle_make_id?: number | null
+          vehicle_model_id?: number | null
+          vehicle_type?: string | null
+          vehicle_year?: number | null
           vendor_id?: string
         }
         Relationships: [
@@ -968,6 +986,10 @@ export type Database = {
           subtotal: number
           total: number
           updated_at: string
+          vehicle_make_id: number | null
+          vehicle_model_id: number | null
+          vehicle_type: string | null
+          vehicle_year: number | null
         }
         Insert: {
           created_at?: string
@@ -981,6 +1003,10 @@ export type Database = {
           subtotal?: number
           total?: number
           updated_at?: string
+          vehicle_make_id?: number | null
+          vehicle_model_id?: number | null
+          vehicle_type?: string | null
+          vehicle_year?: number | null
         }
         Update: {
           created_at?: string
@@ -994,6 +1020,10 @@ export type Database = {
           subtotal?: number
           total?: number
           updated_at?: string
+          vehicle_make_id?: number | null
+          vehicle_model_id?: number | null
+          vehicle_type?: string | null
+          vehicle_year?: number | null
         }
         Relationships: [
           {
@@ -1572,7 +1602,11 @@ export type Database = {
           updated_at: string
           user_id: string | null
           vehicle_description: string | null
+          vehicle_make_id: number | null
+          vehicle_model_id: number | null
           vehicle_photo_url: string | null
+          vehicle_type: string | null
+          vehicle_year: number | null
         }
         Insert: {
           admin_notes?: string | null
@@ -1594,7 +1628,11 @@ export type Database = {
           updated_at?: string
           user_id?: string | null
           vehicle_description?: string | null
+          vehicle_make_id?: number | null
+          vehicle_model_id?: number | null
           vehicle_photo_url?: string | null
+          vehicle_type?: string | null
+          vehicle_year?: number | null
         }
         Update: {
           admin_notes?: string | null
@@ -1616,7 +1654,11 @@ export type Database = {
           updated_at?: string
           user_id?: string | null
           vehicle_description?: string | null
+          vehicle_make_id?: number | null
+          vehicle_model_id?: number | null
           vehicle_photo_url?: string | null
+          vehicle_type?: string | null
+          vehicle_year?: number | null
         }
         Relationships: [
           {

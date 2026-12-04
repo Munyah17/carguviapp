@@ -4,6 +4,7 @@ import { useActionState, useRef, useState } from "react";
 import { submitSourcingRequest } from "./actions";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select, Textarea } from "@/components/ui/input";
+import { VehiclePicker, type VehicleOpt } from "@/components/vehicle/vehicle-picker";
 
 function PhotoPicker({
   name,
@@ -45,9 +46,13 @@ function PhotoPicker({
 export function RequestForm({
   prefillPart,
   signedIn,
+  makes,
+  models,
 }: {
   prefillPart: string;
   signedIn: boolean;
+  makes: VehicleOpt[];
+  models: VehicleOpt[];
 }) {
   const [state, action, pending] = useActionState<{ error?: string }, FormData>(
     submitSourcingRequest,
@@ -72,12 +77,12 @@ export function RequestForm({
           <Input name="quantity" type="number" min={1} defaultValue="1" />
         </Field>
       </div>
-      <Field
-        label="Your vehicle"
-        hint="Make, model, year, engine — e.g. Mazda Demio 2011 1.3 petrol"
-      >
-        <Input name="vehicle" placeholder="Mazda Demio 2011 1.3 petrol" />
-      </Field>
+      <div>
+        <p className="mb-2 text-sm font-medium text-ink-900">
+          Your vehicle <span className="text-red-500">*</span>
+        </p>
+        <VehiclePicker makes={makes} models={models} required />
+      </div>
 
       {/* Photos — biggest driver of accurate quotes */}
       <div className="rounded-xl border border-brand-200 bg-brand-50/50 p-3">
