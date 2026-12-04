@@ -12,7 +12,7 @@ export const metadata = { title: "Ask a vendor" };
 export default async function NewInquiryPage({
   searchParams,
 }: PageProps<"/inquiries/new">) {
-  const { vendor, product } = await searchParams;
+  const { vendor, product, error } = await searchParams;
   const supabase = await createClient();
   const {
     data: { user },
@@ -24,9 +24,17 @@ export default async function NewInquiryPage({
     .eq("status", "approved")
     .order("business_name");
 
-  const [makes, models] = await Promise.all([
+  const [makes, models, profile] = await Promise.all([
     getVehicleMakes(),
     getVehicleModels(),
+    user
+      ? supabase
+          .from("profiles")
+          .select("full_name, phone, email")
+          .eq("id", user.id)
+          .maybeSingle()
+          .then((r) => r.data)
+      : Promise.resolve(null),
   ]);
 
   return (
@@ -35,6 +43,11 @@ export default async function NewInquiryPage({
       <p className="mt-1 text-sm text-ink-500">
         Can&apos;t find a part? Vendors can source it for you.
       </p>
+      {typeof error === "string" && error ? (
+        <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+          {error}
+        </p>
+      ) : null}
       <form action={createInquiry} className="mt-5 flex flex-col gap-4">
         <Field label="Vendor">
           <Select
@@ -57,16 +70,33 @@ export default async function NewInquiryPage({
           name="product_id"
           value={typeof product === "string" ? product : ""}
         />
-        {!user ? (
-          <>
-            <Field label="Your name">
-              <Input name="name" required />
-            </Field>
-            <Field label="Phone or WhatsApp">
-              <Input name="contact" required placeholder="+263 7…" />
-            </Field>
-          </>
-        ) : null}
+        <Field label="Your name">
+          <Input
+            name="name"
+            defaultValue={profile?.full_name ?? ""}
+            placeholder="e.g. Tendai Moyo"
+          />
+        </Field>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <Field label="Phone / WhatsApp">
+            <Input
+              name="contact"
+              type="tel"
+              required
+              defaultValue={profile?.phone ?? ""}
+              placeholder="+263 7…"
+            />
+          </Field>
+          <Field label="Email">
+            <Input
+              name="email"
+              type="email"
+              required
+              defaultValue={profile?.email ?? user?.email ?? ""}
+              placeholder="you@example.com"
+            />
+          </Field>
+        </div>
         <Field label="What are you looking for?">
           <Textarea
             name="message"

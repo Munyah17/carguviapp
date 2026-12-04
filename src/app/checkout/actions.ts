@@ -16,18 +16,25 @@ export async function placeOrder(formData: FormData): Promise<{ error?: string }
   const paymentMethod = String(formData.get("payment_method") ?? "cash_on_pickup");
   let addressId = String(formData.get("address_id") ?? "") || null;
 
-  // Guest contact details — vendors need a name and phone to coordinate.
+  // Contact details are compulsory — vendors and Carguvi need a way to
+  // reach the customer about stock, fulfilment and returns.
   const guestName = String(formData.get("guest_name") ?? "").trim();
   const guestPhone = String(formData.get("guest_phone") ?? "").trim();
-  if (guestName || guestPhone) {
-    await supabase
-      .from("profiles")
-      .update({
-        full_name: guestName || undefined,
-        phone: guestPhone || undefined,
-      })
-      .eq("id", user.id);
+  const guestEmail = String(formData.get("contact_email") ?? "").trim();
+  if (!guestPhone) {
+    return { error: "A phone / WhatsApp number is required so the vendor can reach you." };
   }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guestEmail)) {
+    return { error: "A valid email address is required for order updates." };
+  }
+  await supabase
+    .from("profiles")
+    .update({
+      full_name: guestName || undefined,
+      phone: guestPhone,
+      email: guestEmail,
+    })
+    .eq("id", user.id);
 
   // Optional account creation at checkout — converts the anonymous guest
   // session into a permanent account, keeping this order's history attached.

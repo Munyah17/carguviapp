@@ -61,7 +61,8 @@ export default async function AdminSourcingPage() {
                     </p>
                     <p className="truncate text-xs text-ink-400">
                       {r.name ?? (r.profiles as any)?.full_name ?? "Anonymous"} ·{" "}
-                      {r.contact} · {timeAgo(r.created_at)}
+                      {r.contact}
+                      {r.email ? ` · ${r.email}` : ""} · {timeAgo(r.created_at)}
                       {r.vehicle_description ? ` · ${r.vehicle_description}` : ""}
                     </p>
                   </div>

@@ -72,6 +72,7 @@ export function CheckoutForm({
   subtotal,
   defaultName,
   defaultPhone,
+  defaultEmail,
   makes,
   models,
   defaultVehicle,
@@ -82,6 +83,7 @@ export function CheckoutForm({
   subtotal: number;
   defaultName?: string;
   defaultPhone?: string;
+  defaultEmail?: string;
   makes: VehicleOpt[];
   models: VehicleOpt[];
   defaultVehicle?: {
@@ -117,6 +119,9 @@ export function CheckoutForm({
         return "Please enter your full name.";
       if (!String(fd.get("guest_phone") ?? "").trim())
         return "Please enter a phone / WhatsApp number so the vendor can reach you.";
+      const email = String(fd.get("contact_email") ?? "").trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+        return "Please enter a valid email address for order updates.";
       const pw = String(fd.get("new_password") ?? "");
       if (String(fd.get("new_email") ?? "").trim() && pw && pw.length < 6)
         return "Password must be at least 6 characters — or clear both account fields.";
@@ -262,6 +267,19 @@ export function CheckoutForm({
                   autoComplete="tel"
                   defaultValue={defaultPhone}
                   placeholder="e.g. 0772 000 000"
+                  className={inputCls}
+                />
+              </label>
+              <label className="block">
+                <span className="mb-1 block text-xs font-medium text-ink-600">
+                  Email <span className="text-red-500">*</span>
+                </span>
+                <input
+                  name="contact_email"
+                  type="email"
+                  autoComplete="email"
+                  defaultValue={defaultEmail}
+                  placeholder="you@example.com"
                   className={inputCls}
                 />
               </label>

@@ -48,6 +48,7 @@ export default async function VendorInquiriesPage() {
             <p className="mt-1 text-xs text-ink-400">
               {timeAgo(i.created_at)}
               {i.contact ? ` Â· ${i.contact}` : ""}
+              {i.email ? ` Â· ${i.email}` : ""}
               {i.profiles?.phone ? ` Â· ${i.profiles.phone}` : ""}
             </p>
           </li>

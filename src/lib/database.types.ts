@@ -752,6 +752,7 @@ export type Database = {
         Row: {
           contact: string | null
           created_at: string
+          email: string | null
           id: string
           message: string
           name: string | null
@@ -768,6 +769,7 @@ export type Database = {
         Insert: {
           contact?: string | null
           created_at?: string
+          email?: string | null
           id?: string
           message: string
           name?: string | null
@@ -784,6 +786,7 @@ export type Database = {
         Update: {
           contact?: string | null
           created_at?: string
+          email?: string | null
           id?: string
           message?: string
           name?: string | null
@@ -1588,6 +1591,7 @@ export type Database = {
           contact: string
           created_at: string
           currency: string
+          email: string | null
           id: string
           name: string | null
           notes: string | null
@@ -1614,6 +1618,7 @@ export type Database = {
           contact: string
           created_at?: string
           currency?: string
+          email?: string | null
           id?: string
           name?: string | null
           notes?: string | null
@@ -1640,6 +1645,7 @@ export type Database = {
           contact?: string
           created_at?: string
           currency?: string
+          email?: string | null
           id?: string
           name?: string | null
           notes?: string | null

@@ -11,11 +11,13 @@ export async function submitSourcingRequest(_prev: { error?: string }, formData:
   } = await supabase.auth.getUser();
 
   const partName = String(formData.get("part_name") ?? "").trim();
-  const contact =
-    String(formData.get("contact") ?? "").trim() ||
-    (user?.email ?? "");
+  const phone = String(formData.get("phone") ?? "").trim();
+  const email = String(formData.get("email") ?? "").trim();
   if (!partName) return { error: "Tell us which part you need." };
-  if (!contact) return { error: "We need a phone number, WhatsApp or email to send your quotation." };
+  if (!phone) return { error: "We need a phone / WhatsApp number to reach you about your quotation." };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return { error: "We need a valid email address to send your quotation." };
+  }
 
   const admin = createAdminClient();
 
@@ -75,7 +77,8 @@ export async function submitSourcingRequest(_prev: { error?: string }, formData:
   const { error } = await admin.from("sourcing_requests").insert({
     user_id: user?.id ?? null,
     name: String(formData.get("name") ?? "") || null,
-    contact,
+    contact: phone,
+    email,
     vehicle_description: vehicleDescription,
     vehicle_type: vehicleType,
     vehicle_make_id: makeId,

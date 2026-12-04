@@ -14,6 +14,7 @@ export default async function RequestPartPage({
 }: PageProps<"/request-part">) {
   const { part } = await searchParams;
   let user = null;
+  let profile: { full_name: string | null; phone: string | null; email: string | null } | null = null;
   const [makes, models] = await Promise.all([
     getVehicleMakes(),
     getVehicleModels(),
@@ -22,6 +23,14 @@ export default async function RequestPartPage({
     const supabase = await createClient();
     const { data } = await supabase.auth.getUser();
     user = data.user;
+    if (user) {
+      const { data: p } = await supabase
+        .from("profiles")
+        .select("full_name, phone, email")
+        .eq("id", user.id)
+        .maybeSingle();
+      profile = p;
+    }
   }
 
   return (
@@ -43,6 +52,9 @@ export default async function RequestPartPage({
           signedIn={!!user}
           makes={makes}
           models={models}
+          defaultName={profile?.full_name ?? ""}
+          defaultPhone={profile?.phone ?? ""}
+          defaultEmail={profile?.email ?? user?.email ?? ""}
         />
       </div>
 

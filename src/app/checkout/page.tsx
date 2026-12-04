@@ -43,7 +43,7 @@ export default async function CheckoutPage() {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("full_name, phone")
+    .select("full_name, phone, email")
     .eq("id", user.id)
     .maybeSingle();
 
@@ -99,6 +99,7 @@ export default async function CheckoutPage() {
         subtotal={subtotal}
         defaultName={profile?.full_name ?? ""}
         defaultPhone={profile?.phone ?? ""}
+        defaultEmail={profile?.email ?? user.email ?? ""}
         makes={makes}
         models={models}
         defaultVehicle={primaryVehicle}

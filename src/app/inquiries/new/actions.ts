@@ -12,6 +12,14 @@ export async function createInquiry(formData: FormData) {
 
   const vendorId = String(formData.get("vendor_id"));
 
+  // Contact details are compulsory — the vendor replies on these channels.
+  const phone = String(formData.get("contact") ?? "").trim();
+  const email = String(formData.get("email") ?? "").trim();
+  if (!phone) redirect("/inquiries/new?error=" + encodeURIComponent("A phone / WhatsApp number is required."));
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    redirect("/inquiries/new?error=" + encodeURIComponent("A valid email address is required."));
+  }
+
   // Optional vehicle details + part photo.
   const vehicleType = String(formData.get("vehicle_type") ?? "") || null;
   const vehicleMakeId = Number(formData.get("make_id")) || null;
@@ -38,7 +46,8 @@ export async function createInquiry(formData: FormData) {
     product_id: String(formData.get("product_id") ?? "") || null,
     user_id: user?.id ?? null,
     name: String(formData.get("name") ?? "") || null,
-    contact: String(formData.get("contact") ?? "") || null,
+    contact: phone,
+    email,
     message: String(formData.get("message") ?? ""),
     vehicle_type: vehicleType,
     vehicle_make_id: vehicleMakeId,

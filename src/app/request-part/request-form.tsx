@@ -48,11 +48,17 @@ export function RequestForm({
   signedIn,
   makes,
   models,
+  defaultName,
+  defaultPhone,
+  defaultEmail,
 }: {
   prefillPart: string;
   signedIn: boolean;
   makes: VehicleOpt[];
   models: VehicleOpt[];
+  defaultName?: string;
+  defaultPhone?: string;
+  defaultEmail?: string;
 }) {
   const [state, action, pending] = useActionState<{ error?: string }, FormData>(
     submitSourcingRequest,
@@ -129,26 +135,43 @@ export function RequestForm({
           placeholder="VIN, colour, urgency, budget…"
         />
       </Field>
-      {!signedIn ? (
-        <div className="rounded-xl border border-surface-200 bg-surface-50 p-3">
-          <p className="mb-2 text-sm font-medium text-ink-900">
-            Your contact details
-          </p>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <Field label="Your name">
-              <Input name="name" required placeholder="e.g. Tendai Moyo" />
-            </Field>
-            <Field label="Phone / WhatsApp / email">
-              <Input name="contact" required placeholder="+263 7…" />
-            </Field>
-          </div>
-          <p className="mt-2 text-xs text-ink-400">
-            No account needed — we&apos;ll send your quotation here.
-          </p>
+      <div className="rounded-xl border border-surface-200 bg-surface-50 p-3">
+        <p className="mb-2 text-sm font-medium text-ink-900">
+          Your contact details
+        </p>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <Field label="Your name">
+            <Input
+              name="name"
+              defaultValue={defaultName}
+              placeholder="e.g. Tendai Moyo"
+            />
+          </Field>
+          <Field label="Phone / WhatsApp">
+            <Input
+              name="phone"
+              type="tel"
+              required
+              defaultValue={defaultPhone}
+              placeholder="+263 7…"
+            />
+          </Field>
+          <Field label="Email">
+            <Input
+              name="email"
+              type="email"
+              required
+              defaultValue={defaultEmail}
+              placeholder="you@example.com"
+            />
+          </Field>
         </div>
-      ) : (
-        <input type="hidden" name="contact" value="" />
-      )}
+        <p className="mt-2 text-xs text-ink-400">
+          {signedIn
+            ? "We’ll send your quotation to these details."
+            : "No account needed — we’ll send your quotation here."}
+        </p>
+      </div>
       {state.error ? (
         <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
           {state.error}
